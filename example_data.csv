@@ -1,0 +1,9 @@
+﻿GlobalId,Class,Name,Type,Container,IsExternal
+1Z_D8qyun52938MRTkC1du,IfcWall,"Basic Wall:Concrete 10"":585072","Basic Wall:Concrete 10""",L1_35_Low,True
+1Z_D8qyun52938MRTkC1gl,IfcWall,"Basic Wall:Concrete 10"":585255","Basic Wall:Concrete 10""",Elevator Pit,True
+1Kq25REID7kBwpLVZLmEYz,IfcWall,"Basic Wall:Concrete 18"":936763","Basic Wall:Concrete 18""",L1_43_High,True
+3eRW_mgkzCZQysdnuCHWNw,IfcSlab,Floor:NW Concrete on Metal Deck:621720,Floor:NW Concrete on Metal Deck,M1,False
+2ziRO9h6vBfhCjIcMi1D8r,IfcSlab,Floor:NW Concrete on Metal Deck:665246,Floor:NW Concrete on Metal Deck,L3,False
+2apjdxdIj9MRHnxeL47wG$,IfcSlab,Floor:Concrete 10:670055,Floor:Concrete 10,L1_35_Low,False
+2A44xp5_PCrwCnockcFdFO,IfcSlab,Floor:NW Concrete on Metal Deck:670566,Floor:NW Concrete on Metal Deck,L3,False
+2A44xp5_PCrwCnockcFWY$,IfcSlab,SFD_Round:30x30x25':671837,SFD_Round:30x30x25',Elevator Pit,False

@@ -1,6 +1,6 @@
 # IFC Elements Scheduler
 
-My first educational script written in Python to learn how to work with **IFC** files using the **IfcOpenShell** library.
+Pre-sharing data quality check for IFC models: schedules key elements and flags missing type, storey and IsExternal before information goes to Shared state (ISO 19650 Completeness)
 
 ## What does this script do?
 
@@ -60,3 +60,7 @@ python elements_scheduler.py model/building.ifc output/schedule.csv --check
 2. **Validation errors CSV file** *(only with the `-c` / `--check` flag)* – saved in the same directory as the main file with `_issues` appended to the filename (e.g., `schedule_issues.csv`). It contains the same columns plus an additional `Validation error` column describing the detected missing data.
 
 3. **Terminal summary** – prints the count of exported elements grouped by IFC class.
+
+## Tests
+
+Results verified based on the sample file: https://github.com/viktor-platform/ifc-sample-models/blob/main/sample-models/SampleBuilding.ifc

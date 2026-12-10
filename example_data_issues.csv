@@ -1,0 +1,8 @@
+﻿GlobalId,Class,Name,Type,Container,IsExternal,Validation error
+2MLqRu3Wn7NfqXawhVfEjT,IfcSlab,SFD_Pile_Cap_Rectangle:36x36x24 Pile_24:683303,SFD_Pile_Cap_Rectangle:36x36x24 Pile_24,Parking,None,missing IsExternal
+2MLqRu3Wn7NfqXawhVfEjI,IfcSlab,SFD_Round:24x24x25':683304,SFD_Round:24x24x25',Parking,None,missing IsExternal
+3cAkMOq190E9GN56ah2JKh,IfcSlab,Floor:NW Concrete on Metal Deck:687839,Floor:NW Concrete on Metal Deck,L2,None,missing IsExternal
+0FD7lEIyvA7ei2jSdDG5CE,IfcSlab,Floor:1 1/2 Metal Roof Deck NO Concrete:722041,Floor:1 1/2 Metal Roof Deck NO Concrete,Parapet 2,None,missing IsExternal
+0t1FDzre58XBoThdviQOz5,IfcSlab,Floor:NW Concrete on Metal Deck:775148,Floor:NW Concrete on Metal Deck,L5,None,missing IsExternal
+3v57YuOr9CZBaYttKAXCL1,IfcSlab,SFD_Round:24x24x25':784236,SFD_Round:24x24x25',Elevator Pit,None,missing IsExternal
+

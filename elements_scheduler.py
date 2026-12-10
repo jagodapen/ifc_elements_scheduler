@@ -20,7 +20,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def get_elements_data(ifc_path: Path) -> list[dict]:
+def get_elements_data(ifc_path: Path) -> tuple[list[dict], list[dict]]:
     model = ifcopenshell.open(str(ifc_path))
     element_groups = ["IfcWall", "IfcDoor", "IfcWindow", "IfcSlab"]
     rows: list[dict] = []
@@ -54,16 +54,16 @@ def get_elements_data(ifc_path: Path) -> list[dict]:
 def validate_element(row: dict) -> list[str]:
     reasons: list[str] = []
 
-    if row["IsExternal"] == "":
+    if row["IsExternal"] == None:
         reasons.append("missing IsExternal")
     if not row["Container"]:
-        reasons.append("missing story assignment")
+        reasons.append("missing storey assignment")
     if not row["Type"]:
         reasons.append("missing Type")
 
     return reasons
 
-def get_element_common_pset(element, pset_name: str) -> str:
+def get_element_common_pset(element, pset_name: str) -> bool | None:
     psets = element_util.get_psets(element)
     common_pset = next(
         (props for name, props in psets.items() if name.startswith("Pset_") and name.endswith("Common")),
@@ -86,9 +86,6 @@ def export_csv(csv_path: Path, data: list[dict], fieldnames: list[dict]) -> None
         writer = csv.DictWriter(file, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(data)
-        
-        for cls, n in Counter(r["Class"] for r in data).items():
-            print(f"{cls}: {n}")
 
 
 if __name__ == "__main__":
@@ -96,8 +93,12 @@ if __name__ == "__main__":
     all_data, issues_data = get_elements_data(args.ifc_file)
     fieldnames = ["GlobalId", "Class", "Name", "Type", "Container", "IsExternal"]
     export_csv(args.csv_file, all_data, fieldnames)
+    for cls, n in Counter(r["Class"] for r in all_data).items():
+                print(f"{cls}: {n}")
 
     if args.check:
         issues_path = args.csv_file.with_name(f"{args.csv_file.stem}_issues.csv")
         issues_fieldnames = fieldnames + ["Validation error"]
         export_csv(issues_path, issues_data, issues_fieldnames)
+        for cls, n in Counter(r["Validation error"] for r in issues_data).items():
+                    print(f"{cls}: {n}")
